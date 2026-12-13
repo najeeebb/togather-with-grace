@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#100b0d">
   <meta name="description" content="A private Christmas letter for Miss True Grace.">
+  <!-- GoatCounter: anonymous page-view analytics for this site -->
+  <script data-goatcounter="https://najeeb.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <title>Together with Grace</title>
   <style>
     :root {
@@ -307,12 +309,31 @@
         answerTwo.focus();
       }
 
+      function recordLetterUnlocked() {
+        // GoatCounter loads asynchronously; retry briefly if it is not ready yet.
+        var attempts = 0;
+        var timer = window.setInterval(function () {
+          attempts += 1;
+          if (window.goatcounter && typeof window.goatcounter.count === "function") {
+            window.clearInterval(timer);
+            window.goatcounter.count({
+              path: "letter-unlocked",
+              title: "Letter successfully unlocked",
+              event: true
+            });
+          } else if (attempts >= 50) {
+            window.clearInterval(timer);
+          }
+        }, 100);
+      }
+
       function openLetter() {
         gateScreen.hidden = true;
         gateScreen.style.display = "none";
         letterScreen.classList.add("visible");
         window.scrollTo(0, 0);
         document.title = "A Letter for Miss True Grace";
+        recordLetterUnlocked();
       }
 
       form.addEventListener("submit", function (event) {
